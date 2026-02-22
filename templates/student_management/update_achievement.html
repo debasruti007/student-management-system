@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Update Achievement for {{ achievement.student.name }}</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="mb-3">
+            <label>Title</label>
+            <input type="text" name="title" class="form-control" value="{{ achievement.title }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea name="description" class="form-control" required>{{ achievement.description }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label>Category</label>
+            <select name="category" class="form-control">
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}" {% if cat == achievement.category %}selected{% endif %}>
+                        {{ cat.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Date</label>
+            <input type="date" name="date" class="form-control" value="{{ achievement.date }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Status</label>
+            <select name="status" class="form-control">
+                <option value="Pending" {% if achievement.status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Approved" {% if achievement.status == 'Approved' %}selected{% endif %}>Approved</option>
+                <option value="Rejected" {% if achievement.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Proof (Optional)</label>
+            <input type="file" name="proof" class="form-control">
+            {% if achievement.proof %}
+                <p>Current: <a href="{{ achievement.proof.url }}" target="_blank">View File</a></p>
+            {% endif %}
+        </div>
+        <button type="submit" class="btn btn-success">Update Achievement</button>
+    </form>
+</div>
+{% endblock %}

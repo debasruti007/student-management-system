@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ student.name }} - Details</h2>
+    <a href="{% url 'update_student' student.id %}" class="btn btn-warning">Edit Student</a>
+    <a href="{% url 'delete_student' student.id %}" class="btn btn-danger"
+       onclick="return confirm('Are you sure you want to delete this student?');">Delete Student</a>
+    <hr>
+
+    <h4>Student Information</h4>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Register Number:</strong> {{ student.register_number }}</p>
+    <p><strong>Course:</strong> {{ student.course }}</p>
+    <p><strong>Batch:</strong> {{ student.batch }}</p>
+    <p><strong>Department:</strong> {{ student.department }}</p>
+    <p><strong>Status:</strong> {{ student.status }}</p>
+
+    <hr>
+    <h4>Achievements</h4>
+    <a href="{% url 'add_achievement' student.id %}" class="btn btn-primary mb-3">Add Achievement</a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Proof</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ach in achievements %}
+            <tr>
+                <td>{{ ach.title }}</td>
+                <td>{{ ach.category.name }}</td>
+                <td>{{ ach.date }}</td>
+                <td>{{ ach.status }}</td>
+                <td>
+                    {% if ach.proof %}
+                        <a href="{{ ach.proof.url }}" target="_blank">View</a>
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'update_achievement' ach.id %}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="{% url 'delete_achievement' ach.id %}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure you want to delete this achievement?');">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center">No achievements added yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

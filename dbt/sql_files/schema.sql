@@ -1,0 +1,13 @@
+CREATE DATABASE student_management_db;
+use student_management_db;
+select * from student_management_department;
+select * from student_management_batch;
+select * from student_management_course;
+select * from student_management_category;
+select * from student_management_student;
+select * from student_management_achievement;
+SHOW TABLES;
+DESCRIBE student_management_student;
+DESCRIBE student_management_batch;
+DESCRIBE student_management_course;
+DESCRIBE student_management_department;

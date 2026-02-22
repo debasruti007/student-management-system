@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Update Student</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <!-- Name -->
+        <div class="mb-3">
+            <label>Name</label>
+            <input type="text" name="name" class="form-control" 
+                   value="{{ student.name }}" required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email" name="email" class="form-control" 
+                   value="{{ student.email }}" required>
+        </div>
+
+        <!-- Register Number -->
+        <div class="mb-3">
+            <label>Register Number</label>
+            <input type="text" name="register_number" class="form-control" 
+                   value="{{ student.register_number }}" required>
+        </div>
+
+        
+
+        <!-- Batch Dropdown -->
+        <div class="mb-3">
+            <label>Batch</label>
+            <select name="batch" class="form-control" required>
+                {% for batch in batches %}
+                <option value="{{ batch.id }}"
+                    {% if student.batch.id == batch.id %}selected{% endif %}>
+                    {{ batch.course.name }} - {{ batch.year }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+
+        <!-- Status -->
+        <div class="mb-3">
+            <label>Status</label>
+            <select name="status" class="form-control">
+                <option value="Active" 
+                    {% if student.status == 'Active' %}selected{% endif %}>
+                    Active
+                </option>
+                <option value="Inactive" 
+                    {% if student.status == 'Inactive' %}selected{% endif %}>
+                    Inactive
+                </option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Update Student
+        </button>
+    </form>
+</div>
+{% endblock %}
